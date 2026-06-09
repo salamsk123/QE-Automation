@@ -1,15 +1,14 @@
 package testNGScripts;
 
+import api.responseValidator.ResponseValidator;
 import api.services.UserService;
 import core.BaseTest;
 import core.DataManager;
 import io.restassured.response.Response;
 import models.LoginData;
-import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 import tools.jackson.databind.JsonNode;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -35,5 +34,6 @@ public class LoginApplicationTest extends BaseTest {
         user.put("email","sample@test.com");
         UserService userService = new UserService();
         Response response = userService.createUser(user);
+        ResponseValidator.verifyStatusCode(response,201);
     }
 }
