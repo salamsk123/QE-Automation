@@ -186,7 +186,7 @@ LoginData pojo = DataManager.getPojoData("login.json", "validUser", LoginData.cl
 Extent Reports integration with thread-safe operations
 ```java
 ReportManager.createTest("TestName");
-ReportManager.getTest().pass("Step passed");
+ReportManager.pass("Step passed");
 ReportManager.flush();
 ```
 

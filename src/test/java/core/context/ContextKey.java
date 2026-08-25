@@ -3,5 +3,7 @@ package core.context;
 public enum ContextKey {
     USERNAME,
     PASSWORD,
-    TOKEN
+    EMPLOYEE_ID,
+    TOKEN,
+    BOOKING_ID
 }

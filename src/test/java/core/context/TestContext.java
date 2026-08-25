@@ -13,7 +13,4 @@ public class TestContext {
     public void clearContext(){
         scenarioContext.clear();
     }
-    public ScenarioContext getScenarioContext(){
-        return scenarioContext;
-    }
 }

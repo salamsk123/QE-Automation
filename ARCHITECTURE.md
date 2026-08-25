@@ -281,7 +281,7 @@ waitForClickability(locator)  → Wait for element
   ↓
 element.click()               → Perform action
   ↓
-ReportManager.getTest().pass() → Log to report
+ReportManager.pass() → Log to report
 ```
 
 ### 4. DataManager
@@ -313,7 +313,7 @@ JsonNode data2 = DataManager.getTestData("login.json", "validUser");
 ```java
 getInstance()          // Get ExtentReports instance
 createTest(String name) // Create test entry
-getTest()               // Get current test
+ReportManager               // Get current test
 flush()                 // Generate HTML report
 ```
 
@@ -323,9 +323,9 @@ Test Start
   ↓
 createTest("login_test")
   ↓
-getTest().info("Entering credentials")
+ReportManager.info("Entering credentials")
   ↓
-getTest().pass("Login successful")
+ReportManager.pass("Login successful")
   ↓
 tearDown() → flush() → target/report.html
 ```
@@ -396,7 +396,7 @@ FluentWait until:
   ↓
 WebElement.click()
   ↓
-ReportManager.getTest().pass("Clicked successfully")
+ReportManager.pass("Clicked successfully")
   ↓
 LoggerUtil log action
 ```

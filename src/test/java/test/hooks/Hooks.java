@@ -2,40 +2,48 @@ package test.hooks;
 
 import core.ConfigReader;
 import core.DriverManager;
-import core.context.TestContext;
+import core.WebTestSetup;
+import core.context.TestContextManager;
+import core.lifecycle.DefaultLifeCycle;
+import core.lifecycle.TestLifeCycle;
 import io.cucumber.java.*;
 import org.openqa.selenium.*;
-import utils.ReportManager;
+import utils.reporting.ReportManager;
 import utils.ScreenshotUtil;
 
 public class Hooks {
     protected WebDriver driver;
-    public static TestContext testContext;
+    private final TestLifeCycle lifecycle = new DefaultLifeCycle();
     @Before
     public void setUp(Scenario scenario) {
         String browser = ConfigReader.getProperty("browser");
         String baseUrl = ConfigReader.getProperty("baseUrl");
-        ReportManager.createTest(scenario.getName());
-        testContext = new TestContext();
-        DriverManager.initDriver(browser);
-        driver =  DriverManager.getDriver();
-        driver.manage().deleteAllCookies();
-        driver.get(baseUrl);
+        lifecycle.start(scenario.getName());
+        ReportManager.startTest(scenario.getName());
+        driver = WebTestSetup.setup(browser,baseUrl);
+//        testContext = new TestContext();
+//        TestContextManager.getContext(); lifeCycle already handles it..
+//        DriverManager.initDriver(browser); lifeCycle already handles it..
+//        driver =  DriverManager.getDriver(); WebTestSetup handles it..
+//        driver.manage().deleteAllCookies(); WebTestSetup handles it..
+//        driver.manage().window().maximize(); WebTestSetup handles it..
+//        driver.get(baseUrl); WebTestSetup handles it..
+        try{
+            Thread.sleep(1000);
+        }catch(InterruptedException ignored){}
         System.out.println("Thread ID: " + Thread.currentThread().getId());
-        System.out.println("Report Manager Hashes: "+System.identityHashCode(ReportManager.getTest()));
     }
 
     @After
     public void tearDown(Scenario scenario) {
-        if(scenario.isFailed()){
+        if (scenario.isFailed()) {
             String path = ScreenshotUtil.capture(scenario.getName());
-            ReportManager.getTest().fail("Test Failed").addScreenCaptureFromPath(path);
+            ReportManager.fail("Test Failed");
+            ReportManager.attachScreenshot(path);
+        } else {
+            ReportManager.pass("Test Passed");
         }
-        else{
-            ReportManager.getTest().pass("Test Passed");
-        }
-        testContext.getScenarioContext().clear();
-        DriverManager.quitDriver();
-        ReportManager.unload();
+        lifecycle.end();
+        ReportManager.endTest();
     }
 }

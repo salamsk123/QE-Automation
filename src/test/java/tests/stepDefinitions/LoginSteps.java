@@ -2,16 +2,16 @@ package tests.stepDefinitions;
 
 import core.DataManager;
 import core.context.ContextKey;
+import core.context.TestContext;
+import core.context.TestContextManager;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import models.LoginData;
 import pages.LoginPage;
 import tools.jackson.databind.JsonNode;
 
-import static test.hooks.Hooks.testContext;
-
 public class LoginSteps {
-
+    TestContext testContext = TestContextManager.getContext();
     @Given("user launches application tries Login")
     public void launchApp(){
         JsonNode data = DataManager.getTestData("login.json","validUser");

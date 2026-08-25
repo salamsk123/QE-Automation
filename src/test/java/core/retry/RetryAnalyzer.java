@@ -3,7 +3,7 @@ package core.retry;
 import core.ConfigReader;
 import org.testng.IRetryAnalyzer;
 import org.testng.ITestResult;
-import static utils.ReportManager.getTest;
+import utils.reporting.ReportManager;
 
 public class RetryAnalyzer implements IRetryAnalyzer {
 
@@ -15,7 +15,8 @@ public class RetryAnalyzer implements IRetryAnalyzer {
             String retry = ConfigReader.getProperty("retryCount");
             this.maxRetry = (retry != null) ? Integer.parseInt(retry) : 1;
         }catch (Exception e){
-            maxRetry = 1;
+//            maxRetry = 1;
+            throw new RuntimeException("Invalid retryCount configuration", e);
         }
     }
 
@@ -24,7 +25,7 @@ public class RetryAnalyzer implements IRetryAnalyzer {
         if(currentRetry < maxRetry){
             currentRetry++;
             System.out.println("Retrying test "+result.getName()+" | Attempt: "+currentRetry);
-            getTest().info("Retrying test: "+result.getName()+" | Attempt: "+currentRetry);
+            ReportManager.info("Retry-" + currentRetry + " triggered for test: " + result.getName());
         return true;
         }
     return false;
